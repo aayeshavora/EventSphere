@@ -15,59 +15,60 @@ function Contact() {
   const [status, setStatus] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
+  
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  setLoading(true);
+  setStatus("");
 
+  try {
+    // 1. Send enquiry to business email
+    await emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID,
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+      formData,
+      {
+        publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+      }
+    );
+
+    // Show success for the main enquiry
+    setStatus("success");
+
+    // 2. Send automatic reply to customer
     try {
-      setLoading(true);
-      setStatus('');
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID,
+        formData,
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
 
-      // 1. Send the enquiry to your business email
-await emailjs.send(
-  import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  formData,
-  {
-    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-  }
-);
-
-// 2. Send an automatic confirmation to the customer
-await emailjs.send(
-  import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID,
-  formData,
-  {
-    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY
-  }
-);
-
-      setStatus('Your enquiry has been sent successfully!');
-
-      setFormData({
-        from_name: '',
-        reply_to: '',
-        phone: '',
-        event_type: '',
-        event_date: '',
-        message: ''
-      });
-
-    } catch (error) {
-      console.error(error);
-      setStatus('Something went wrong. Please try again.');
-    } finally {
-      setLoading(false);
+      console.log("Automatic reply sent successfully!");
+    } catch (autoReplyError) {
+      console.error("Auto-reply failed:", autoReplyError);
     }
-  };
 
+    // Reset form
+    setFormData({
+      from_name: "",
+      reply_to: "",
+      phone: "",
+      event_type: "",
+      event_date: "",
+      message: "",
+    });
+
+  } catch (error) {
+    console.error("Enquiry sending failed:", error);
+    setStatus("error");
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <>
       <section className="page-banner text-center">
@@ -88,7 +89,7 @@ await emailjs.send(
               <p>Tell us about your wedding, birthday, party or special event.</p>
 
               <h5 className="mt-4">Email</h5>
-              <p>hello@eternaevents.com</p>
+              <p>eventsphere@gmail.com</p>
 
               <h5>Phone</h5>
               <p>+91 9920481476</p>
