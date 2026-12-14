@@ -1,49 +1,47 @@
 
 import { Link } from 'react-router-dom';
 import ServiceCard from '../components/ServiceCard';
+import {
+  FiHeart,
+  FiGift,
+  FiMusic,
+  FiBriefcase,
+  FiUsers,
+  FiStar
+} from 'react-icons/fi';
 
 function Services() {
   const services = [
-    {
-      icon: '💍',
-      title: 'Wedding Management',
-      description: 'Wedding ceremonies, engagements, receptions and destination weddings.'
-    },
-    {
-      icon: '🎂',
-      title: 'Birthday Planning',
-      description: 'Kids birthdays, adult parties, surprise celebrations and themed parties.'
-    },
-    {
-      icon: '🎉',
-      title: 'Party Organization',
-      description: 'New Year parties, anniversary celebrations and private gatherings.'
-    },
-    {
-      icon: '🏢',
-      title: 'Corporate Events',
-      description: 'Business meetings, conferences, product launches and award ceremonies.'
-    },
-    {
-      icon: '🌸',
-      title: 'Family Functions',
-      description: 'Baby showers, naming ceremonies, reunions and family gatherings.'
-    },
-    {
-      icon: '🎊',
-      title: 'Festival Celebrations',
-      description: 'Festival decorations, cultural functions and seasonal celebrations.'
-    },
-    {
-      icon: '📸',
-      title: 'Photography & Videography',
-      description: 'Capture special moments through professional photography and videos.'
-    },
-    {
-      icon: '🍽️',
-      title: 'Catering & Decoration',
-      description: 'Food arrangements, venue decoration and customized event setups.'
-    }
+  {
+    icon: <FiHeart />,
+    title: 'Wedding Management',
+    description: 'Wedding ceremonies and engagements.'
+  },
+  {
+    icon: <FiGift />,
+    title: 'Birthday Planning',
+    description: 'Kids birthdays and adult parties.'
+  },
+  {
+    icon: <FiMusic />,
+    title: 'Party Organization',
+    description: 'New Year parties and celebrations.'
+  },
+  {
+    icon: <FiBriefcase />,
+    title: 'Corporate Events',
+    description: 'Business meetings and conferences.'
+  },
+  {
+    icon: <FiUsers />,
+    title: 'Family Functions',
+    description: 'Family gatherings and celebrations.'
+  },
+  {
+    icon: <FiStar />,
+    title: 'Special Celebrations',
+    description: 'Festivals and special occasions.'
+  }
   ];
 
   return (

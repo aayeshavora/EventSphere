@@ -2,63 +2,80 @@
 import { Link } from 'react-router-dom';
 import ServiceCard from '../components/ServiceCard';
 import EventCard from '../components/EventCard';
+import { useNavigate } from 'react-router-dom';
+import {
+  Gem,
+  CakeSlice,
+  PartyPopper,
+  Building2,
+  Flower2,
+  Sparkles
+} from 'lucide-react';
+
+import weddingImage from '../../assets/images/images/wedding.jpg';
+import birthdayImage from '../../assets/images/images/birthday.jpg';
+import partyImage from '../../assets/images/images/NYP.jpg';
+import corporateImage from '../../assets/images/images/corporate.jpg';
+
+
 function Home() {
-
+    const navigate = useNavigate();
   const services = [
-    {
-      icon: '💍',
-      title: 'Wedding Planning',
-      description: 'Beautiful weddings planned with love and perfection.'
-    },
-    {
-      icon: '🎂',
-      title: 'Birthday Parties',
-      description: 'Creative and memorable birthday celebrations.'
-    },
-    {
-      icon: '🎉',
-      title: 'Party Organizing',
-      description: 'New Year parties, anniversaries and special occasions.'
-    },
-    {
-      icon: '🏢',
-      title: 'Corporate Events',
-      description: 'Professional conferences, launches and award nights.'
-    },
-    {
-      icon: '🌸',
-      title: 'Family Functions',
-      description: 'Baby showers, engagements and family gatherings.'
-    },
-    {
-      icon: '🎊',
-      title: 'Special Celebrations',
-      description: 'Festivals, reunions and unforgettable moments.'
-    }
+  {
+    icon: Gem,
+    title: 'Wedding Planning',
+    description: 'Beautiful weddings planned with love and perfection.'
+  },
+  {
+    icon: CakeSlice,
+    title: 'Birthday Parties',
+    description: 'Creative and memorable birthday celebrations.'
+  },
+  {
+    icon: PartyPopper,
+    title: 'Party Organizing',
+    description: 'New Year parties, anniversaries and special occasions.'
+  },
+  {
+    icon: Building2,
+    title: 'Corporate Events',
+    description: 'Professional conferences, launches and award nights.'
+  },
+  {
+    icon: Flower2,
+    title: 'Family Functions',
+    description: 'Baby showers, engagements and family gatherings.'
+  },
+  {
+    icon: Sparkles,
+    title: 'Special Celebrations',
+    description: 'Festivals, reunions and unforgettable moments.'
+  }
   ];
 
-  const events = [
-    {
-      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600',
-      title: 'Wedding Events',
-      description: 'Elegant and unforgettable weddings.'
-    },
-    {
-      image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600',
-      title: 'Birthday Parties',
-      description: 'Fun-filled celebrations for every age.'
-    },
-    {
-      image: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600',
-      title: 'New Year Parties',
-      description: 'Celebrate new beginnings in style.'
-    },
-    {
-      image: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=600',
-      title: 'Corporate Events',
-      description: 'Professional and stylish gatherings.'
-    }
-  ];
+  
+const events = [
+  {
+    image: weddingImage,
+    title: 'Wedding Events',
+    description: 'Elegant and unforgettable weddings.'
+  },
+  {
+    image: birthdayImage,
+    title: 'Birthday Parties',
+    description: 'Fun-filled celebrations for every age.'
+  },
+  {
+    image: partyImage,
+    title: 'New Year Parties',
+    description: 'Celebrate new beginnings in style.'
+  },
+  {
+    image: corporateImage,
+    title: 'Corporate Events',
+    description: 'Professional and stylish gatherings.'
+  }
+];
 
   return (
     <>
@@ -144,12 +161,14 @@ function Home() {
           <div className="row g-4 mt-4">
 
             {services.map((service, index) => (
-              <ServiceCard
+            <ServiceCard
                 key={index}
-                {...service}
-              />
-            ))}
-
+               {...service}
+              onClick={() =>
+              navigate(`/gallery?category=${encodeURIComponent(service.title)}`)
+    }
+  />
+))}
           </div>
 
           <Link to="/services" className="btn primary-btn mt-4">
@@ -178,16 +197,14 @@ function Home() {
             </div>
 
             <div className="col-lg-6">
-
-              <p className="subtitle">ABOUT ETERNA</p>
-
+              <p className="subtitle">ABOUT EVENTSPHERE</p>
               <h2>
                 More Than Organizers,
                 We're Your Celebration Partners
               </h2>
 
               <p>
-                At Eterna Events, we believe every occasion
+                We believe every occasion
                 deserves to be special. Our team brings creativity,
                 planning and passion together to create
                 unforgettable experiences.
@@ -256,7 +273,7 @@ function Home() {
           <h2>Happy Moments, Happy Memories</h2>
 
           <p className="testimonial-text">
-            "Eterna Events made our celebration truly special!
+            "EventSphere made our celebration truly special!
             Everything was perfectly organized, from the decorations
             to the smallest details. We had an unforgettable experience!"
           </p>

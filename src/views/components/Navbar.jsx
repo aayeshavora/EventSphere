@@ -6,7 +6,7 @@ function Navbar() {
     <nav className="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
       <div className="container">
         <Link className="navbar-brand brand-name" to="/">
-          ✿ ETERNA
+          ✿ EventSphere
           <small> WEDDINGS & EVENTS</small>
         </Link>
 
@@ -25,7 +25,8 @@ function Navbar() {
               ['Home', '/'],
               ['About', '/about'],
               ['Services', '/services'],
-              ['Events', '/events'],              ['Gallery', '/gallery'],
+              ['Events', '/events'],              
+              ['Gallery', '/gallery'],
               ['Contact', '/contact']
             ].map(([name, path]) => (
               <li className="nav-item" key={path}>

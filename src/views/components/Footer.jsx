@@ -25,7 +25,7 @@ function Footer() {
 
           <div className="col-md-4">
             <h5>Get In Touch</h5>
-            <p>✉ hello@eternaevents.com</p>
+            <p>✉ eventsphere@gmail.com</p>
             <p>☎ +91 98765 43210</p>
             <p>📍 India</p>
           </div>

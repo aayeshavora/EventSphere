@@ -36,7 +36,7 @@ function Events() {
       {/* PAGE HEADER */}
       <section className="events-banner text-center">
         <div className="container">
-          <p className="subtitle">CELEBRATE WITH ETERNA</p>
+          <p className="subtitle">CELEBRATE WITH EventSphere</p>
           <h1>Explore Our Events</h1>
           <p>Every occasion deserves a beautiful celebration.</p>
         </div>
