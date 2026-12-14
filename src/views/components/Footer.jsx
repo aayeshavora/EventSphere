@@ -7,7 +7,7 @@ function Footer() {
       <div className="container py-5">
         <div className="row g-4">
           <div className="col-md-4">
-            <h3 className="brand-name">✿ ETERNA</h3>
+            <h3 className="brand-name">✿ EventSphere</h3>
             <p>Beautiful Weddings. Lasting Memories.</p>
             <p>Making every celebration unforgettable.</p>
           </div>
@@ -26,7 +26,7 @@ function Footer() {
           <div className="col-md-4">
             <h5>Get In Touch</h5>
             <p>✉ eventsphere@gmail.com</p>
-            <p>☎ +91 98765 43210</p>
+            <p>☎ +91 99204 81476</p>
             <p>📍 India</p>
           </div>
         </div>
