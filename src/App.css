@@ -56,6 +56,77 @@
   }
 }
 
+/* HERO IMAGE ANIMATION */
+
+.hero-image-wrapper {
+  overflow: hidden;
+  border-radius: 18px;
+}
+
+.animated-hero-image {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 18px;
+  animation: imageZoom 8s ease-in-out infinite alternate,
+             fadeIn 1.5s ease forwards;
+  transition: transform 0.5s ease;
+}
+
+@keyframes imageZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.animate-heading {
+  animation: headingReveal 1s ease both;
+}
+
+.animate-fade {
+  animation: fadeIn 1.4s ease both;
+}
+
+@keyframes headingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .animated-hero-image {
+    height: 400px;
+    margin-top: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-hero-image,
+  .animate-heading,
+  .animate-fade {
+    animation: none;
+  }
+}
+
+
 #center {
   display: flex;
   flex-direction: column;

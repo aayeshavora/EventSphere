@@ -16,7 +16,7 @@ import weddingImage from '../../assets/images/images/wedding.jpg';
 import birthdayImage from '../../assets/images/images/birthday.jpg';
 import partyImage from '../../assets/images/images/NYP.jpg';
 import corporateImage from '../../assets/images/images/corporate.jpg';
-
+import brideImage from '../../assets/images/images/bride.webp';
 
 function Home() {
     const navigate = useNavigate();
@@ -87,12 +87,12 @@ const events = [
 
             <div className="col-lg-6 hero-content">
 
-              <p className="subtitle">
-                LET'S CELEBRATE EVERY MOMENT
+              <p className="subtitle animate-fade">
+                  LET'S CELEBRATE EVERY MOMENT
               </p>
 
-              <h1>
-                Every Occasion
+                <h1 className="animate-heading">
+                  Every Occasion
                 <br />
                 <span>One Perfect Celebration</span>
               </h1>
@@ -131,13 +131,13 @@ const events = [
               </div>
             </div>
 
-            <div className="col-lg-6">
-              <img
-                className="hero-image"
-                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1000"
-                alt="Beautiful event celebration"
-              />
-            </div>
+            <div className="col-lg-6 hero-image-wrapper">
+  <img
+    className="hero-image animated-hero-image"
+    src={brideImage}
+    alt="Elegant wedding entrance decorated with flowers and lights"
+  />
+</div>
 
           </div>
         </div>
@@ -151,8 +151,7 @@ const events = [
 
           <p className="subtitle">WHAT WE DO</p>
 
-          <h2>Our Event Management Services</h2>
-
+          <h2 className="animate-heading">Our Event Management Services</h2>
           <p>
             From intimate gatherings to grand celebrations,
             we plan every detail with perfection.
@@ -198,11 +197,10 @@ const events = [
 
             <div className="col-lg-6">
               <p className="subtitle">ABOUT EVENTSPHERE</p>
-              <h2>
+            <h2 className="animate-heading">
                 More Than Organizers,
                 We're Your Celebration Partners
-              </h2>
-
+            </h2>
               <p>
                 We believe every occasion
                 deserves to be special. Our team brings creativity,
@@ -236,8 +234,7 @@ const events = [
 
           <p className="subtitle">EXPLORE OUR EVENTS</p>
 
-          <h2>Every Event. Every Celebration.</h2>
-
+          <h2 className="animate-heading">Every Event. Every Celebration.</h2>
           <p>
             Discover the perfect event experience for your special occasion.
           </p>
@@ -270,7 +267,7 @@ const events = [
 
           <p className="subtitle">CLIENT EXPERIENCES</p>
 
-          <h2>Happy Moments, Happy Memories</h2>
+        <h2 className="animate-heading">Happy Moments, Happy Memories</h2>
 
           <p className="testimonial-text">
             "EventSphere made our celebration truly special!
@@ -291,7 +288,7 @@ const events = [
 
         <div className="container">
 
-          <h2>Your Celebration Starts Here</h2>
+        <h2 className="animate-heading">Your Celebration Starts Here</h2>
 
           <p>
             Have an occasion coming up? Let's make it extraordinary.
